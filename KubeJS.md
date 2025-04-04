@@ -1,1 +1,32 @@
-a
+# Creating a gas
+> [!NOTE]
+> This must go in the **startup scripts**
+
+To register a custom gas, you can do:
+```js
+StartupEvents.registry("qstorage:gas", event => {
+    event.create("some_gas")
+        .poisonous(true) // When a living entity enters the gas, they start taking poison damage
+        .heavy(true) // Makes the gas heavier then air
+        .tint(0xFFFFFF) // Set's the gas particle color
+        .flammable(true) // Makes the gas flammable
+        .effects(MobEffectInstance.of(MobEffects.CONFUSION)) // There are better ways to do this, but this is how you would give the gas a side effect. You can have as many effects you want
+})
+```
+
+# Smeltery Fuels
+## Adding a fuel
+> [!NOTE]
+> This can go into the **server scripts**
+
+To add new fuels to the smeltery, you can do this:
+```js
+QSEvents.registerFuels(event => {
+    // Param 1: The fuel (also accepts tags)
+    // Param 2: Burn time of the fuel
+    // Param 3: The fuel's burn temperature
+    event.registerItem("minecraft:dirt", 12, 12)
+ 
+    // Same thing as above, but for fluids
+    event.registerFluid("minecraft:water", 2, 5)
+})
