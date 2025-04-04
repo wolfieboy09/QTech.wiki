@@ -30,6 +30,7 @@ QSEvents.registerFuels(event => {
     // Same thing as above, but for fluids
     event.registerFluid("minecraft:water", 2, 5)
 })
+```
 
 ## Replacing a fuel
 To replace a fuel, you can do the following:
