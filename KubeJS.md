@@ -30,3 +30,17 @@ QSEvents.registerFuels(event => {
     // Same thing as above, but for fluids
     event.registerFluid("minecraft:water", 2, 5)
 })
+
+## Replacing a fuel
+To replace a fuel, you can do the following:
+```js
+QSEvents.registerFuels(event => {
+    // Let's make bamboo burn longer and hotter
+    // Add the "true" to the end to declare that it will replace the original one
+    event.registerItem("minecraft:bamboo", 400, 500, true)
+    
+    // Same thing as above, but let's make lava a bad fuel source
+    event.registerFluid("minecraft:lava", 5, 12, true)
+ 
+})
+```
