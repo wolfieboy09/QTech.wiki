@@ -45,3 +45,30 @@ QSEvents.registerFuels(event => {
  
 })
 ```
+
+# Custom Recipes
+## Disk Assembly
+```js
+ServerEvents.recipes(event => {
+    event.recipes.qstorage.disk_assembly(
+        "minecraft:dirt", // This is the output item
+        ["minecraft:stick", "minecraft:sand"], // This is the three main ingredients
+        ["minecraft:oak_log"], // There are the extras
+        400, // The amount of energy that's needed to make the recipe
+        200 // The amount of ticks it will take to make the recipe
+    )
+})
+```
+
+## Smeltery
+```js
+ServerEvents.recipes(event => {
+    event.recipes.qstorage.smeltery(
+        ["minecraft:nether_star"], // The 0-3 fluids and 0-3 items. List order does not matter. At least one item OR fluid must be present
+        ["minecraft:stick"], // The result. MUST contain at least ONE item OR fluid. ["item", "fluid"] or ["fluid", "item"], does not matter
+        ["minecraft:dirt"], // Waste output. Just like above, but it's all optional
+        200, // Minimum temperature
+        20 // Time in ticks needed to make their cipe
+    )
+})
+```
