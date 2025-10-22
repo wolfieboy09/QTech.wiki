@@ -15,3 +15,41 @@ Inside your `build.gralde`, insert the following into the proper places:
 How would I make a plugin system.... fill out later
 
 # Data Generation
+## Smeltery Fuels
+```java
+public class MyDataMapProvider extends DataMapProvider {
+    protected QTDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(packOutput, lookupProvider);
+    }
+
+   // Function to return an item tag
+    private @NotNull TagKey<Item> mcTag(String tag) {
+        return ItemTags.create(ResourceLocation.withDefaultNamespace(tag));
+    }
+
+    // Creates a fuel from the class used for it
+    private @NotNull SmelteryFuel fuel(int burnTime, int temperature) {
+        return new SmelteryFuel(burnTime, temperature);
+    }
+
+    private @NotNull Holder.Reference<Item> mcItem(@NotNull Item item) {
+        return item.builtInRegistryHolder();
+    }
+
+    @Override
+    protected void gather(@NotNull HolderLookup.Provider provider) {
+        // Here we tell the builder to use the fuel item map
+        builder(QTDataMaps.SMELTERY_FUEL_ITEM)
+                .add(mcTag("rods/wooden"), fuel(100, 200), false) // Allow any wooden rods (sticks), with a burn time of 100 ticks and a temperature of 200
+                .add(ItemTags.COALS, fuel(1600, 1200), false) // Same as above, different values, and use an item tag that's built in (or make one)
+
+        // Here we tell the builder to use the fuel fluid map
+        builder(QTDataMaps.SMELTERY_FUEL_FLUID)
+                .add(FluidTags.LAVA, fuel(20000, 1500), false);
+    }
+}
+``` 
+
+## Adding a tag to a gas
+
+## Creating a multiblock type
