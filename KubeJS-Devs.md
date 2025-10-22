@@ -4,7 +4,7 @@
 
 To register a custom gas, you can do:
 ```js
-StartupEvents.registry("qstorage:gas", event => {
+StartupEvents.registry("qtech:gas", event => {
     event.create("some_gas")
         .poisonous(true) // When a living entity enters the gas, they start taking poison damage
         .heavy(true) // Makes the gas heavier then air
@@ -21,7 +21,7 @@ StartupEvents.registry("qstorage:gas", event => {
 
 To add new fuels to the smeltery, you can do this:
 ```js
-QSEvents.registerFuels(event => {
+QTEvents.registerFuels(event => {
     // Param 1: The fuel (also accepts tags)
     // Param 2: Burn time of the fuel
     // Param 3: The fuel's burn temperature
@@ -35,7 +35,7 @@ QSEvents.registerFuels(event => {
 ## Replacing a fuel
 To replace a fuel, you can do the following:
 ```js
-QSEvents.registerFuels(event => {
+QTEvents.registerFuels(event => {
     // Let's make bamboo burn longer and hotter
     // Add the "true" to the end to declare that it will replace the original one
     event.registerItem("minecraft:bamboo", 400, 500, true)
@@ -50,7 +50,7 @@ QSEvents.registerFuels(event => {
 ## Disk Assembly
 ```js
 ServerEvents.recipes(event => {
-    event.recipes.qstorage.disk_assembly(
+    event.recipes.qtech.disk_assembly(
         "minecraft:dirt", // This is the output item
         ["minecraft:stick", "minecraft:sand"], // This is the three main ingredients
         ["minecraft:oak_log"], // There are the extras
@@ -63,7 +63,7 @@ ServerEvents.recipes(event => {
 ## Smeltery
 ```js
 ServerEvents.recipes(event => {
-    event.recipes.qstorage.smeltery(
+    event.recipes.qtech.smeltery(
         ["minecraft:nether_star"], // The 0-3 fluids and 0-3 items. List order does not matter. At least one item OR fluid must be present
         ["minecraft:stick"], // The result. MUST contain at least ONE item OR fluid. ["item", "fluid"] or ["fluid", "item"], does not matter
         ["minecraft:dirt"], // Waste output. Just like above, but it's all optional
