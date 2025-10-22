@@ -12,7 +12,8 @@ Inside your `build.gralde`, insert the following into the proper places:
 
 
 # Registering a plugin
-How would I make a plugin system.... fill out later
+Maybe a plugin??? I don't know a purpose for it anyways yet
+
 
 # Data Generation
 ## Smeltery Fuels
