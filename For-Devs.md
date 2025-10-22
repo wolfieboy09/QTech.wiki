@@ -51,10 +51,10 @@ public class MyDataMapProvider extends DataMapProvider {
 ``` 
 
 ## Adding a tag to a gas
-
+Here's an example class of one (with code from this mod)
 ```java
 public class MyGasTagDataProvider extends GasTagProvider {
-    public QTGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, @Nullable ExistingFileHelper existingFileHelper) {
+    public MyGasTagDataProvider (PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, @Nullable ExistingFileHelper existingFileHelper) {
         super(output, lookupProvider, modId, existingFileHelper);
     }
 
@@ -74,6 +74,37 @@ public class MyGasTagDataProvider extends GasTagProvider {
 > [!NOTE]
 > Data gen for multiblocks does have it "simplified" from the MultiblockBuilder to make it easier to use
 
+> [!CAUTION]
+> There are special keys that do things with multiblocks: <br>
+> ` ` - (A space), used to represent air (Will ONLY Allow air in that spot) <br>
+> `*` - Wildcard, used to say "use any block in this spot" <br>
+> `+` - Controller position, used to say where the controller will go. <br>
+
+### Naming Structure
+**Type** - General category (furnace, crusher, reactor, etc.)
+* Format: `modid:type_name`
+* Used to group related patterns
+* One controller can accept multiple types if needed 
+
+**Name** - Specific pattern variant
+* Format: "tier_type_size" or "descriptive_name" (examples)
+* Unique identifier for this specific pattern
+* Used in data generation and pattern loading
+
+**Relationship example**
+* Type = `mymod:furnace`
+  * Name = `basic_furnace_3x3`
+  * Name = `advanced_furnace_5x5`
+  * Name = `elite_furnace_7x7`
+
+**Requirements**
+* Multiblock type is provided
+* There must be at least one layer given
+* Controller must be defined
+* All layer strings must be the same size
+
+
+### Usage Example
 ```java
 public class MyMultiblockProvider extends MultiblockPatternProvider {
     protected QTMultiblockProvider(PackOutput output, String modId) {
@@ -82,8 +113,17 @@ public class MyMultiblockProvider extends MultiblockPatternProvider {
 
     @Override
     protected void registerPatterns() {
-        add(create("test", "thing")
+        // This will create a "brick_furnace" under the "modid:furnaces" type
+        add(create("brick_furnace", "furnaces") // Second arg will get constructed as "modid:furnaces", so you do not need to add the modid at all.
+                .controller(MyBlocks.FURNACE_CONTROLLER) // REQUIRED - Specify the controller to use
                 .key('B', Blocks.BRICKS)
+                .layer("BBBBB", "BBBBB")
+                .layer("BB+BB", "BBBBB"));
+
+         // This will create a "better_furnace" under the "modid:furnaces" type.
+        add(create("better_furnace", "furnaces") 
+                .controller(MyBlocks.FURNACE_CONTROLLER) // This furnace controller can use this type as well
+                .key('B', MyBlocks.BETTER_BRICKS)
                 .layer("BBBBB", "BBBBB")
                 .layer("BB+BB", "BBBBB"));
     }
