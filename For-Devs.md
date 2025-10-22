@@ -1,4 +1,4 @@
-.# Installing QStorage
+# Installing QStorage
 Inside your `build.gralde`, insert the following into the proper places:
 ```groovy
 // Insert this into the repositories block
@@ -71,7 +71,7 @@ public class MyGasTagDataProvider extends GasTagProvider {
 }
 ```
 
-## Creating a Multiblock
+## Creating a Multiblock via Datagen
 > [!NOTE]
 > Data gen for multiblocks does have it "simplified" from the MultiblockBuilder to make it easier to use
 
