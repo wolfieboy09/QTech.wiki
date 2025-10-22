@@ -71,7 +71,7 @@ public class MyGasTagDataProvider extends GasTagProvider {
 }
 ```
 
-## Creating a multiblock type
+## Creating a Multiblock
 > [!NOTE]
 > Data gen for multiblocks does have it "simplified" from the MultiblockBuilder to make it easier to use
 
