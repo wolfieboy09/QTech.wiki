@@ -1,5 +1,5 @@
 # Welcome to the QStorage Wiki!
-This is the wiki for the entire QStorage mod
+This is the wiki for the entire QTech mod
 
 
 For Users, look on the side bar<br>
