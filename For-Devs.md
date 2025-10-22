@@ -52,4 +52,41 @@ public class MyDataMapProvider extends DataMapProvider {
 
 ## Adding a tag to a gas
 
+```java
+public class MyGasTagDataProvider extends GasTagProvider {
+    public QTGasTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, @Nullable ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, modId, existingFileHelper);
+    }
+
+    @Override
+    protected void addTags(@NotNull HolderLookup.Provider provider) {
+        // Just like the normal way of adding tags, but using a TagKey<Gas>
+        tag(QTGasTags.FLAMMABLE)
+                .add(MyGasses.FLAMMABLE_GAS.get());
+
+        tag(QTGasTags.OXYGEN_DEPRIVATION)
+                .add(MyGasses.ANTI_AIR.get());
+    }
+}
+```
+
 ## Creating a multiblock type
+> [!NOTE]
+> Data gen for multiblocks does have it "simplified" from the MultiblockBuilder to make it easier to use
+
+```java
+public class MyMultiblockProvider extends MultiblockPatternProvider {
+    protected QTMultiblockProvider(PackOutput output, String modId) {
+        super(output, modId);
+    }
+
+    @Override
+    protected void registerPatterns() {
+        add(create("test", "thing")
+                .key('B', Blocks.BRICKS)
+                .layer("BBBBB", "BBBBB")
+                .layer("BB+BB", "BBBBB"));
+    }
+}
+
+```
