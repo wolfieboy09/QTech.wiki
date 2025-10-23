@@ -1,4 +1,4 @@
-# Welcome to the QStorage Wiki!
+# Welcome to the QTech Wiki!
 This is the wiki for the entire QTech mod
 
 
