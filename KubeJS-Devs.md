@@ -72,3 +72,36 @@ ServerEvents.recipes(event => {
     )
 })
 ```
+
+# Void Crafting Modifications
+**This event is cancellable. Do `event.cancel()` to cancel this recipe**
+
+Inside server scripts, you can do
+```js
+QTEvents.onVoidCrafting(event => {
+ // code here
+})
+```
+
+The `event` param gives you the following:
+* `getRecipe`
+  * Returns [VoidCraftingRecipe](https://github.com/wolfieboy09/QTech/blob/main/src/main/java/dev/wolfieboy09/qtech/api/recipes/data/void_crafting/VoidCraftingRecipe.java)
+
+* `getThrower`
+  * Returns the entity that threw the items into the void. **This can be nullable!!**
+
+* `level`
+  * This returns the `ServerLevel` where the recipe is being produced at
+
+* `getPosition`
+  * The position of where this recipe is being produced (Returns `Vec3`)
+
+* `getIngredients`
+ * The item entities being consumed in this craft. (Returns a list of `ItemEntity`)
+
+* `getResults`
+  * The results that will be spawned (can be empty if all rolls failed). This can be modified. You can add/remove/change the results
+
+* `hasResults`
+  * Whether any results will be produced from this craft
+
